@@ -1,0 +1,62 @@
+1                                                          The SAS System                          10:02 Monday, November 23, 2026
+
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to DEMO COMPANY, Site 70000001.
+NOTE: This session is executing on the Linux 4.18.0-372.el8.x86_64 (LIN X64) platform.
+
+NOTE: SAS initialization used:
+      real time           0.42 seconds
+      cpu time            0.19 seconds
+      
+1          libname study "/projects/demo/data";
+NOTE: Libref STUDY was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /projects/demo/data
+2          
+3          data work.ae;
+4              set study.ae;
+5              aestdt = input(aestdtc, yymmdd10.);
+6              format aestdt date9.
+7          run;
+                ___
+                22
+ERROR 22-322: Syntax error, expecting one of the following: a name, a format name, ;.  
+
+NOTE: The SAS System stopped processing this step because of errors.
+WARNING: The data set WORK.AE may be incomplete.  When this step was stopped there were 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+8          
+9          proc means data=work.ae n mean;
+10             var aedur;
+11         run;
+
+ERROR: Variable AEDUR not found.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12         
+13         proc print data=study.aex;
+ERROR: File STUDY.AEX.DATA does not exist.
+14         run;
+
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+ERROR: Errors printed on pages 1.
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           0.47 seconds
+      cpu time            0.21 seconds
+      

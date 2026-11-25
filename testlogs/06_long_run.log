@@ -1,0 +1,212 @@
+1                                                          The SAS System                          02:00 Monday, November 23, 2026
+
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to DEMO COMPANY, Site 70000001.
+NOTE: This session is executing on the Linux 4.18.0-372.el8.x86_64 (LIN X64) platform.
+
+NOTE: SAS initialization used:
+      real time           0.44 seconds
+      cpu time            0.20 seconds
+      
+1          libname raw "/projects/demo/raw";
+NOTE: Libref RAW was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /projects/demo/raw
+2          libname study "/projects/demo/data";
+NOTE: Libref STUDY was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /projects/demo/data
+3          
+4          proc import datafile="/projects/demo/raw/claims_2025.csv"
+5               out=work.claims dbms=csv replace;
+6               guessingrows=max;
+7          run;
+
+NOTE: 4812331 records were read from the infile '/projects/demo/raw/claims_2025.csv'.
+      The minimum record length was 88.
+      The maximum record length was 241.
+NOTE: The data set WORK.CLAIMS has 4812331 observations and 22 variables.
+NOTE: WORK.CLAIMS data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           2:14.38
+      cpu time            1:51.02
+      
+
+8          
+9          proc sort data=work.claims;
+10             by member_id claim_dt;
+11         run;
+
+NOTE: There were 4812331 observations read from the data set WORK.CLAIMS.
+NOTE: The data set WORK.CLAIMS has 4812331 observations and 22 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           48.61 seconds
+      cpu time            1:12.90
+      
+
+12         
+13         data work.claims2;
+14             set work.claims;
+15             by member_id;
+16             retain first_dt;
+17             if first.member_id then first_dt = claim_dt;
+18             days_since_first = claim_dt - first_dt;
+19             paid_amt = round(paid_amt, 0.01);
+20         run;
+
+NOTE: There were 4812331 observations read from the data set WORK.CLAIMS.
+NOTE: The data set WORK.CLAIMS2 has 4812331 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           9.87 seconds
+      cpu time            6.42 seconds
+      
+
+21         
+22         proc sql;
+23             create table work.members as
+24             select m.*, c.n_claims, c.total_paid
+25             from raw.members as m
+26             left join (select member_id, count(*) as n_claims,
+27                               sum(paid_amt) as total_paid
+28                        from work.claims2 group by member_id) as c
+29             on m.member_id = c.member_id;
+NOTE: Table WORK.MEMBERS created, with 391204 rows and 17 columns.
+
+30         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           31.05 seconds
+      cpu time            27.73 seconds
+      
+
+31         
+32         proc sql;
+33             create table work.provider_sum as
+34             select provider_id, count(distinct member_id) as n_members,
+35                    sum(paid_amt) as paid
+36             from work.claims2
+37             group by provider_id
+38             order by paid desc;
+NOTE: Table WORK.PROVIDER_SUM created, with 18452 rows and 3 columns.
+
+39         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           22.16 seconds
+      cpu time            19.80 seconds
+      
+
+40         
+41         data work.flags;
+42             set work.members;
+43             length risk_grp $8;
+44             if total_paid > 50000 then risk_grp = "HIGH";
+45             else if total_paid > 10000 then risk_grp = "MEDIUM";
+46             else risk_grp = "LOW";
+47         run;
+
+NOTE: There were 391204 observations read from the data set WORK.MEMBERS.
+NOTE: The data set WORK.FLAGS has 391204 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.71 seconds
+      cpu time            0.52 seconds
+      
+
+48         
+49         proc freq data=work.flags;
+50             tables risk_grp * region / missing;
+51         run;
+
+NOTE: There were 391204 observations read from the data set WORK.FLAGS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.95 seconds
+      cpu time            0.88 seconds
+      
+
+52         
+53         proc means data=work.claims2 noprint nway;
+54             class region claim_type;
+55             var paid_amt;
+56             output out=work.paid_stats mean= median= p95= / autoname;
+57         run;
+
+NOTE: There were 4812331 observations read from the data set WORK.CLAIMS2.
+NOTE: The data set WORK.PAID_STATS has 64 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           17.34 seconds
+      cpu time            41.26 seconds
+      
+
+58         
+59         proc logistic data=work.flags;
+60             class region sex / param=ref;
+61             model readmit(event="1") = age n_claims total_paid region sex;
+62         run;
+
+NOTE: PROC LOGISTIC is modeling the probability that readmit='1'.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 391204 observations read from the data set WORK.FLAGS.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           1:03.52
+      cpu time            58.77 seconds
+      
+
+63         
+64         proc sgplot data=work.paid_stats;
+65             vbar region / response=paid_amt_Mean group=claim_type;
+66         run;
+
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           1.48 seconds
+      cpu time            0.31 seconds
+      
+NOTE: There were 64 observations read from the data set WORK.PAID_STATS.
+
+67         
+68         data study.members_final;
+69             set work.flags;
+70         run;
+
+NOTE: There were 391204 observations read from the data set WORK.FLAGS.
+NOTE: The data set STUDY.MEMBERS_FINAL has 391204 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.12 seconds
+      cpu time            0.66 seconds
+      
+
+71         
+72         proc export data=work.provider_sum
+73              outfile="/projects/demo/out/provider_summary.csv"
+74              dbms=csv replace;
+75         run;
+
+NOTE: 18453 records were written to the file '/projects/demo/out/provider_summary.csv'.
+      The minimum record length was 14.
+      The maximum record length was 31.
+NOTE: There were 18452 observations read from the data set WORK.PROVIDER_SUM.
+18452 records created in /projects/demo/out/provider_summary.csv from WORK.PROVIDER_SUM.
+NOTE: "/projects/demo/out/provider_summary.csv" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.39 seconds
+      cpu time            0.12 seconds
+      
+
+76         
+77         proc datasets lib=work kill nolist;
+78         quit;
+
+NOTE: Deleting WORK.CLAIMS (memtype=DATA).
+NOTE: Deleting WORK.CLAIMS2 (memtype=DATA).
+NOTE: Deleting WORK.MEMBERS (memtype=DATA).
+NOTE: Deleting WORK.PROVIDER_SUM (memtype=DATA).
+NOTE: Deleting WORK.FLAGS (memtype=DATA).
+NOTE: Deleting WORK.PAID_STATS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.58 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           6:15.04
+      cpu time            6:08.71
+      

@@ -1,0 +1,57 @@
+1                                                          The SAS System                          14:48 Monday, November 23, 2026
+
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to DEMO COMPANY, Site 70000001.
+NOTE: This session is executing on the X64_10PRO  platform.
+
+NOTE: SAS initialization used:
+      real time           0.81 seconds
+      cpu time            0.48 seconds
+      
+1          libname study "C:\projects\demo\data";
+NOTE: Libref STUDY was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: C:\projects\demo\data
+2          
+3          data work.lb;
+4              set study.lb;
+5              /* LBORRES is character */
+6              if lborres > 100 then highfl = "Y";
+7              lbval = lborres * 1;
+8              visn = visitnum + "1";
+9          run;
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      6:8    7:13   8:23
+NOTE: Invalid numeric data, lborres='<0.5' , at line 7 column 13.
+STUDYID=DEMO01 USUBJID=DEMO01-1004 LBTESTCD=CRP LBORRES=<0.5 VISITNUM=2 highfl=  lbval=. visn=3 _ERROR_=1 _N_=37
+NOTE: Invalid numeric data, lborres='NEG' , at line 7 column 13.
+STUDYID=DEMO01 USUBJID=DEMO01-1011 LBTESTCD=UPROT LBORRES=NEG VISITNUM=1 highfl=  lbval=. visn=2 _ERROR_=1 _N_=212
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      48 at 7:21   
+NOTE: There were 2880 observations read from the data set STUDY.LB.
+NOTE: The data set WORK.LB has 2880 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+10         
+11         proc means data=work.lb n mean std;
+12             class lbtestcd;
+13             var lbval;
+14         run;
+
+NOTE: There were 2880 observations read from the data set WORK.LB.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.05 seconds
+      
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           0.92 seconds
+      cpu time            0.57 seconds
+      

@@ -1,0 +1,59 @@
+1                                                          The SAS System                          09:14 Monday, November 23, 2026
+
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to DEMO COMPANY, Site 70000001.
+NOTE: This session is executing on the X64_10PRO  platform.
+
+NOTE: SAS initialization used:
+      real time           0.85 seconds
+      cpu time            0.51 seconds
+      
+1          libname study "C:\projects\demo\data";
+NOTE: Libref STUDY was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: C:\projects\demo\data
+2          
+3          data work.adsl;
+4              set study.dm;
+5              length agegr1 $10;
+6              if age < 65 then agegr1 = "<65";
+7              else agegr1 = ">=65";
+8          run;
+
+WARNING: Multiple lengths were specified for the variable AGEGR1 by input data set(s). This can cause truncation of data.
+NOTE: There were 120 observations read from the data set STUDY.DM.
+NOTE: The data set WORK.ADSL has 120 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+9          
+10         proc sort data=work.adsl;
+11             by usubjid;
+12         run;
+
+NOTE: There were 120 observations read from the data set WORK.ADSL.
+NOTE: The data set WORK.ADSL has 120 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+13         
+14         proc freq data=work.adsl;
+15             tables agegr1 * sex / nocol nopercent;
+16         run;
+
+NOTE: There were 120 observations read from the data set WORK.ADSL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           0.98 seconds
+      cpu time            0.61 seconds
+      

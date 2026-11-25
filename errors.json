@@ -1,0 +1,92 @@
+[
+  {
+    "pattern": "ERROR 22-322",
+    "cause": "SAS expected something else at this point in the code. Most often a semicolon is missing at the end of the previous statement.",
+    "fix": "Look at the line marked with the underline (___) and the line before it. Add the missing semicolon or fix the misspelled word.",
+    "example": "Wrong:  format aestdt date9.\n        run;\nRight:  format aestdt date9.;\n        run;"
+  },
+  {
+    "pattern": "ERROR 180-322",
+    "cause": "SAS does not recognise this statement here. The word is misspelled, or the statement is used in the wrong place (for example a DATA step statement inside a PROC).",
+    "fix": "Check the spelling of the first word of the statement. Check that a previous statement ended with a semicolon, and that the statement belongs in this step.",
+    "example": "Wrong:  dta work.a; set work.b; run;\nRight:  data work.a; set work.b; run;"
+  },
+  {
+    "pattern": "ERROR 200-322",
+    "cause": "SAS found a word or symbol it does not know, usually because of a typo or a missing semicolon before it.",
+    "fix": "Look at the underlined word. Fix the spelling, or add the missing semicolon on the line before.",
+    "example": "Wrong:  proc sort data=work.a out=work.b nodupkeys;\nRight:  proc sort data=work.a out=work.b nodupkey;"
+  },
+  {
+    "pattern": "ERROR 76-322",
+    "cause": "Syntax error: the statement is not written correctly, so SAS ignores the whole statement.",
+    "fix": "Check the order of options and keywords in the statement against the SAS documentation. Look for missing equal signs or brackets.",
+    "example": "Wrong:  proc means data work.a;\nRight:  proc means data=work.a;"
+  },
+  {
+    "pattern": "ERROR: Variable * not found",
+    "cause": "The variable does not exist in the input data set. It may be misspelled, dropped earlier, or created in a step that failed.",
+    "fix": "Run PROC CONTENTS on the input data set to see the real variable names. Fix the spelling or create the variable first.",
+    "example": "proc contents data=work.ae; run;\n/* then use the real name, e.g. AEDURN instead of AEDUR */"
+  },
+  {
+    "pattern": "ERROR: Variable * has been defined as both character and numeric",
+    "cause": "The same variable is character in one data set and numeric in another, and you are combining them (SET, MERGE) or using it both ways.",
+    "fix": "Convert one of them before combining: use PUT() to make character, INPUT() to make numeric, and RENAME the original.",
+    "example": "data b2; set b(rename=(visitnum=visitc));\n  visitnum = input(visitc, best.);\n  drop visitc;\nrun;"
+  },
+  {
+    "pattern": "ERROR: Physical file does not exist",
+    "cause": "The file path in INFILE, FILENAME, or PROC IMPORT points to a file that is not there.",
+    "fix": "Check the full path and file name, including upper/lower case on Linux. Check that the file was not moved or renamed.",
+    "example": "Wrong:  infile \"/projects/demo/raw/Claims.csv\";\nRight:  infile \"/projects/demo/raw/claims.csv\";"
+  },
+  {
+    "pattern": "ERROR: File * does not exist",
+    "cause": "The SAS data set you are reading does not exist. The name is misspelled, the library points to the wrong folder, or an earlier step that should create it failed.",
+    "fix": "Check the data set name and the library path. Look earlier in the log for an ERROR in the step that creates this data set.",
+    "example": "Wrong:  proc print data=study.aex; run;\nRight:  proc print data=study.ae; run;"
+  },
+  {
+    "pattern": "ERROR: Libref * is not assigned",
+    "cause": "The library name (the part before the dot, e.g. STUDY in STUDY.AE) was never assigned with a LIBNAME statement, or the LIBNAME failed.",
+    "fix": "Add or fix the LIBNAME statement before this step. Check the log for a failed LIBNAME (wrong folder path).",
+    "example": "libname study \"/projects/demo/data\";\nproc print data=study.ae; run;"
+  },
+  {
+    "pattern": "ERROR: BY variables are not properly sorted",
+    "cause": "A step with a BY statement (MERGE, SET with BY, PROC with BY) got data that is not sorted by those variables.",
+    "fix": "Run PROC SORT with the same BY variables, in the same order, before this step.",
+    "example": "proc sort data=work.ae; by usubjid aestdtc; run;\ndata x; set work.ae; by usubjid aestdtc; run;"
+  },
+  {
+    "pattern": "ERROR: The function * is unknown",
+    "cause": "SAS does not know this function name. It is misspelled, comes from a newer SAS version, or is a user function that was not loaded.",
+    "fix": "Check the spelling of the function. For user functions, check the OPTIONS CMPLIB= setting.",
+    "example": "Wrong:  x = substring(name, 1, 3);\nRight:  x = substr(name, 1, 3);"
+  },
+  {
+    "pattern": "components that are of different data types",
+    "cause": "A comparison or WHERE condition mixes character and numeric values, for example a numeric variable compared with text in quotes.",
+    "fix": "Compare numbers with numbers and text with text. Remove the quotes, or convert the variable with PUT() or INPUT().",
+    "example": "Wrong:  where age = \"65\";\nRight:  where age = 65;"
+  },
+  {
+    "pattern": "Insufficient space in file",
+    "cause": "The disk where SAS writes the data set (often the WORK library) is full.",
+    "fix": "Delete WORK data sets you no longer need (PROC DATASETS KILL), keep only needed variables (KEEP=), or ask for more disk space.",
+    "example": "proc datasets lib=work nolist;\n  delete big_temp1 big_temp2;\nquit;"
+  },
+  {
+    "pattern": "A lock is not available",
+    "cause": "Another user or program has the data set open, so SAS cannot write to it.",
+    "fix": "Close the data set in other SAS sessions or viewers, then run again. In batch jobs, check that two jobs do not write the same data set.",
+    "example": "/* Close the table in the other session, then rerun: */\ndata study.adsl; set work.adsl; run;"
+  },
+  {
+    "pattern": "ERROR: Errors printed on page",
+    "cause": "This is a summary line only. It tells you that other ERRORs appeared earlier in the log.",
+    "fix": "Fix the earlier ERRORs in this log; this line will then go away.",
+    "example": "ERROR: Errors printed on pages 1.\n/* look above for the real ERROR lines */"
+  }
+]
