@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<title>DEMO master</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+  h1 { margin: 0 0 4px; }
+  .meta { color: #666; margin-bottom: 14px; }
+  .summary { font-size: 18px; padding: 10px 14px; background: #eef3f8; border-radius: 6px; margin-bottom: 14px; }
+  .warn { background: #fff4d6; padding: 8px 12px; border-radius: 6px; margin-bottom: 14px; }
+  .controls { margin-bottom: 12px; }
+  .controls input, .controls select { padding: 6px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+  th { background: #1f4e78; color: #fff; position: sticky; top: 0; }
+  tr.main { cursor: pointer; }
+  tr.main:hover { background: #f5f8fb; }
+  .num { text-align: right; }
+  .tag { padding: 2px 8px; border-radius: 10px; font-size: 13px; white-space: nowrap; }
+  .pass, .final { background: #c6efce; color: #006100; }
+  .fail, .read-error, .differences { background: #ffc7ce; color: #9c0006; }
+  .in-qc, .not-finished { background: #ffeb9c; color: #9c5700; }
+  .log-missing, .not-started { background: #ededed; color: #595959; }
+  tr.detail { display: none; background: #fafafa; }
+  tr.detail.open { display: table-row; }
+  tr.detail table { width: auto; margin: 4px 0 8px; }
+  tr.detail th { background: #e7e7e7; color: #222; position: static; }
+</style>
+</head>
+<body>
+<h1>DEMO — master</h1>
+<div class="meta">Updated 2026-11-27 15:46. Type QC status and notes in the Excel master file; this page shows them.</div>
+<div class="summary">0 of 6 final · 0 differences · 4 log problems</div>
+
+
+<div class="controls">
+  <input id="search" type="text" placeholder="Search program or note..." oninput="filterRows()">
+  <select id="status" onchange="filterRows()">
+    <option value="">All QC statuses</option>
+    <option value="Not started">Not started</option><option value="In QC">In QC</option><option value="Differences">Differences</option><option value="Final">Final</option>
+  </select>
+</div>
+
+<table>
+  <thead><tr>
+    <th>Program</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th>
+    <th class="num">Runs</th><th>Last run</th><th>Run time</th><th>QC status</th><th>QC note</th><th>Who</th><th>Date</th>
+  </tr></thead>
+  
+  <tbody class="program" data-status="Not started" data-text="01_clean  ">
+    <tr class="main" onclick="toggle(this)">
+      <td>01_clean</td>
+      <td><span class="tag pass">PASS</span></td>
+      <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+      <td class="num">1</td><td>2026-11-23 20:33:55</td><td>0.98 s</td>
+      <td><span class="tag not-started">Not started</span></td>
+      <td></td><td></td><td></td>
+    </tr>
+    <tr class="detail"><td colspan="12">
+      
+      <table>
+        <tr><th>Run</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th><th>Run time</th></tr>
+        
+        <tr><td>2026-11-23 20:33:55</td><td><span class="tag pass">PASS</span></td>
+          <td class="num">0</td><td class="num">0</td><td class="num">0</td><td>0.98 s</td></tr>
+        
+      </table>
+      
+    </td></tr>
+  </tbody>
+  
+  <tbody class="program" data-status="Not started" data-text="02_error  ">
+    <tr class="main" onclick="toggle(this)">
+      <td>02_error</td>
+      <td><span class="tag fail">FAIL</span></td>
+      <td class="num">4</td><td class="num">1</td><td class="num">0</td>
+      <td class="num">1</td><td>2026-11-23 20:33:55</td><td>0.47 s</td>
+      <td><span class="tag not-started">Not started</span></td>
+      <td></td><td></td><td></td>
+    </tr>
+    <tr class="detail"><td colspan="12">
+      
+      <table>
+        <tr><th>Run</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th><th>Run time</th></tr>
+        
+        <tr><td>2026-11-23 20:33:55</td><td><span class="tag fail">FAIL</span></td>
+          <td class="num">4</td><td class="num">1</td><td class="num">0</td><td>0.47 s</td></tr>
+        
+      </table>
+      
+    </td></tr>
+  </tbody>
+  
+  <tbody class="program" data-status="Not started" data-text="03_warning  ">
+    <tr class="main" onclick="toggle(this)">
+      <td>03_warning</td>
+      <td><span class="tag fail">FAIL</span></td>
+      <td class="num">0</td><td class="num">3</td><td class="num">0</td>
+      <td class="num">1</td><td>2026-11-23 20:33:55</td><td>0.89 s</td>
+      <td><span class="tag not-started">Not started</span></td>
+      <td></td><td></td><td></td>
+    </tr>
+    <tr class="detail"><td colspan="12">
+      
+      <table>
+        <tr><th>Run</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th><th>Run time</th></tr>
+        
+        <tr><td>2026-11-23 20:33:55</td><td><span class="tag fail">FAIL</span></td>
+          <td class="num">0</td><td class="num">3</td><td class="num">0</td><td>0.89 s</td></tr>
+        
+      </table>
+      
+    </td></tr>
+  </tbody>
+  
+  <tbody class="program" data-status="Not started" data-text="04_uninit_merge  ">
+    <tr class="main" onclick="toggle(this)">
+      <td>04_uninit_merge</td>
+      <td><span class="tag fail">FAIL</span></td>
+      <td class="num">0</td><td class="num">0</td><td class="num">5</td>
+      <td class="num">1</td><td>2026-11-23 20:33:55</td><td>0.55 s</td>
+      <td><span class="tag not-started">Not started</span></td>
+      <td></td><td></td><td></td>
+    </tr>
+    <tr class="detail"><td colspan="12">
+      
+      <table>
+        <tr><th>Run</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th><th>Run time</th></tr>
+        
+        <tr><td>2026-11-23 20:33:55</td><td><span class="tag fail">FAIL</span></td>
+          <td class="num">0</td><td class="num">0</td><td class="num">5</td><td>0.55 s</td></tr>
+        
+      </table>
+      
+    </td></tr>
+  </tbody>
+  
+  <tbody class="program" data-status="Not started" data-text="05_char_to_num  ">
+    <tr class="main" onclick="toggle(this)">
+      <td>05_char_to_num</td>
+      <td><span class="tag fail">FAIL</span></td>
+      <td class="num">0</td><td class="num">0</td><td class="num">4</td>
+      <td class="num">1</td><td>2026-11-23 20:33:55</td><td>0.92 s</td>
+      <td><span class="tag not-started">Not started</span></td>
+      <td></td><td></td><td></td>
+    </tr>
+    <tr class="detail"><td colspan="12">
+      
+      <table>
+        <tr><th>Run</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th><th>Run time</th></tr>
+        
+        <tr><td>2026-11-23 20:33:55</td><td><span class="tag fail">FAIL</span></td>
+          <td class="num">0</td><td class="num">0</td><td class="num">4</td><td>0.92 s</td></tr>
+        
+      </table>
+      
+    </td></tr>
+  </tbody>
+  
+  <tbody class="program" data-status="Not started" data-text="06_long_run  ">
+    <tr class="main" onclick="toggle(this)">
+      <td>06_long_run</td>
+      <td><span class="tag pass">PASS</span></td>
+      <td class="num">0</td><td class="num">0</td><td class="num">0</td>
+      <td class="num">1</td><td>2026-11-23 20:34:23</td><td>6:15.04</td>
+      <td><span class="tag not-started">Not started</span></td>
+      <td></td><td></td><td></td>
+    </tr>
+    <tr class="detail"><td colspan="12">
+      
+      <table>
+        <tr><th>Run</th><th>Log</th><th class="num">Errors</th><th class="num">Warnings</th><th class="num">Notes</th><th>Run time</th></tr>
+        
+        <tr><td>2026-11-23 20:34:23</td><td><span class="tag pass">PASS</span></td>
+          <td class="num">0</td><td class="num">0</td><td class="num">0</td><td>6:15.04</td></tr>
+        
+      </table>
+      
+    </td></tr>
+  </tbody>
+  
+</table>
+
+<script>
+  
+  function toggle(row) {
+    row.nextElementSibling.classList.toggle('open');
+  }
+
+  
+  function filterRows() {
+    var text = document.getElementById('search').value.toLowerCase();
+    var status = document.getElementById('status').value;
+    document.querySelectorAll('tbody.program').forEach(function (body) {
+      var textOk = body.dataset.text.toLowerCase().indexOf(text) >= 0;
+      var statusOk = status === '' || body.dataset.status === status;
+      body.style.display = textOk && statusOk ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

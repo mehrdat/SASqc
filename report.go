@@ -16,6 +16,7 @@ import (
 type reportData struct {
 	Folder    string
 	Generated string
+	Refresh   int // seconds between automatic page reloads; 0 = never
 	Total     int
 	Passed    int
 	Failed    int
@@ -64,7 +65,14 @@ const (
 )
 
 // writeReport writes the HTML report for all scanned log files.
+// The page does not reload itself.
 func writeReport(fileName string, folder string, results []LogResult) error {
+	return writeReportRefresh(fileName, folder, results, 0)
+}
+
+// writeReportRefresh writes the HTML report. If refreshSeconds is more
+// than 0, the open page reloads itself that often (used by watch mode).
+func writeReportRefresh(fileName string, folder string, results []LogResult, refreshSeconds int) error {
 	// template.Must stops the program if the template has a mistake.
 	// template.New(...).Parse(...) reads the HTML template text below.
 	// Funcs makes our Go function lineLabel usable inside the template.
@@ -73,7 +81,8 @@ func writeReport(fileName string, folder string, results []LogResult) error {
 	// Collect the data shown on the page.
 	passed := countPassed(results)
 	data := reportData{
-		Folder: folder,
+		Folder:  folder,
+		Refresh: refreshSeconds,
 		// time.Now().Format prints the date in the given layout.
 		Generated: time.Now().Format("2006-01-02 15:04"),
 		Total:     len(results),
@@ -165,6 +174,7 @@ const reportTemplate = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{{if .Refresh}}<meta http-equiv="refresh" content="{{.Refresh}}">{{end}}
 <title>sasqc report</title>
 <style>
   body { font-family: Arial, sans-serif; margin: 24px; color: #222; }

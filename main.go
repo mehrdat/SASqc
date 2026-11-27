@@ -5,6 +5,8 @@
 //	sasqc <logfile>
 //	sasqc <folder>
 //	sasqc diff <old.log> <new.log>
+//	sasqc watch <folder> [--study NAME]
+//	sasqc master <folder> [--study NAME]
 package main
 
 import (
@@ -83,8 +85,14 @@ const usageText = `Usage:
   sasqc <logfile>                 print a summary of one log
   sasqc <folder>                  scan all .log files, write ` + reportFileName + ` in that folder
   sasqc diff <old.log> <new.log>  compare two logs, write ` + diffReportFileName + `
+  sasqc master <folder>           update the master file <study>_master.xlsx (+ .html) in that folder
+  sasqc watch <folder>            keep running, update the report and the master file
+                                  when a log changes (Ctrl+C stops)
 
-  To scan a folder that is named "diff", write: sasqc ./diff
+  Option for master and watch:
+    --study NAME                  study name used in the file names (default: the folder's name)
+
+  To scan a folder that is named "diff", "watch", or "master", write: sasqc ./diff
 
 Exit codes:
   0  everything passed (or nothing got worse)
@@ -100,34 +108,67 @@ const (
 
 // main is where the program starts.
 func main() {
-	// "sasqc diff old.log new.log" compares two logs.
+	// Split the arguments into words and the --study option.
 	// os.Args holds the program name followed by the arguments.
-	if len(os.Args) == 4 && os.Args[1] == "diff" {
-		ok, err := runDiff(os.Args[2], os.Args[3])
-		exit(ok, err)
-	}
-
-	// Otherwise the user must give exactly one file or folder name.
-	if len(os.Args) != 2 {
+	words, study, err := parseArgs(os.Args[1:])
+	if err != nil {
+		fmt.Println("Error:", err)
 		fmt.Println(usageText)
 		os.Exit(exitError)
 	}
-	path := os.Args[1]
 
+	// Commands with a name come first; --study only works with watch and master.
+	switch {
+	case len(words) == 3 && words[0] == "diff" && study == "":
+		exit(runDiff(words[1], words[2]))
+	case len(words) == 2 && words[0] == "watch":
+		exit(true, runWatch(words[1], study))
+	case len(words) == 2 && words[0] == "master":
+		exit(runMaster(words[1], study))
+	case len(words) == 1 && study == "":
+		exit(runPath(words[0]))
+	}
+
+	// Anything else: show how to use the program.
+	fmt.Println(usageText)
+	os.Exit(exitError)
+}
+
+// parseArgs takes out "--study NAME" (or "--study=NAME") and returns
+// the other words in order, plus the study name ("" if not given).
+func parseArgs(args []string) ([]string, string, error) {
+	var words []string
+	study := ""
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		switch {
+		case arg == "--study":
+			// The name is the next word.
+			if i+1 >= len(args) || args[i+1] == "" {
+				return nil, "", fmt.Errorf("--study needs a name, e.g. --study ABC123")
+			}
+			study = args[i+1]
+			i++
+		case strings.HasPrefix(arg, "--study="):
+			study = strings.TrimPrefix(arg, "--study=")
+		default:
+			words = append(words, arg)
+		}
+	}
+	return words, study, nil
+}
+
+// runPath scans one log file (summary on screen) or one folder (HTML report).
+func runPath(path string) (bool, error) {
 	// os.Stat returns information about a file or folder, such as IsDir.
 	info, err := os.Stat(path)
 	if err != nil {
-		exit(false, err)
+		return false, err
 	}
-
-	// A folder gets the HTML report; a single file gets the screen summary.
-	var ok bool
 	if info.IsDir() {
-		ok, err = runFolder(path)
-	} else {
-		ok, err = runFile(path)
+		return runFolder(path)
 	}
-	exit(ok, err)
+	return runFile(path)
 }
 
 // exit stops the program with the right exit code.
