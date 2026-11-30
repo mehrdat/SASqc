@@ -1,0 +1,10 @@
+[1msasqc report: 03_warning.log[0m
+
+  [31mHIGH  [0m 0
+  [33mMEDIUM[0m 3
+  [36mLOW   [0m 0
+
+[33m[MEDIUM][0m line 22 (program line 6) WARNING: Multiple lengths were specified for the variable VSTESTCD by input data set(s). This can cause truncation of data.
+[33m[MEDIUM][0m line 33 (program line 9) WARNING: Apparent symbolic reference CUTOF not resolved.
+[33m[MEDIUM][0m line 54 (program line 18) WARNING: A GROUP, ORDER, or ACROSS variable is missing on every observation.
+exit 2

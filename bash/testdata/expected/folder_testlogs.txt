@@ -1,0 +1,9 @@
+[32mPASS[0m  01_clean.log
+[31mFAIL[0m  02_error.log
+[31mFAIL[0m  03_warning.log
+[31mFAIL[0m  04_uninit_merge.log
+[31mFAIL[0m  05_char_to_num.log
+[32mPASS[0m  06_long_run.log
+
+2 of 6 passed. Report written: qc_report.html
+exit 2

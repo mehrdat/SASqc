@@ -1,0 +1,88 @@
+1                                                          The SAS System                          13:05 Monday, November 23, 2026
+
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to DEMO COMPANY, Site 70000001.
+NOTE: This session is executing on the Linux 4.18.0-372.el8.x86_64 (LIN X64) platform.
+
+NOTE: SAS initialization used:
+      real time           0.40 seconds
+      cpu time            0.18 seconds
+      
+1          libname study "/projects/demo/data";
+NOTE: Libref STUDY was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /projects/demo/data
+2          
+3          proc sort data=study.dm out=work.dm; by usubjid; run;
+
+NOTE: There were 120 observations read from the data set STUDY.DM.
+NOTE: The data set WORK.DM has 120 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+4          proc sort data=study.ex out=work.ex; by usubjid; run;
+
+NOTE: There were 480 observations read from the data set STUDY.EX.
+NOTE: The data set WORK.EX has 480 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+5          proc sort data=study.lb out=work.lb; by usubjid; run;
+
+NOTE: There were 2880 observations read from the data set STUDY.LB.
+NOTE: The data set WORK.LB has 2880 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+6          
+7          data work.adlb;
+8              merge work.ex work.lb;
+9              by usubjid;
+10             chg = lbstresn - basevalue;
+11             trtdur = trtedt - trtsdt + 1;
+12         run;
+
+NOTE: Variable basevalue is uninitialized.
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2880 at 10:22   
+NOTE: There were 480 observations read from the data set WORK.EX.
+NOTE: There were 2880 observations read from the data set WORK.LB.
+NOTE: The data set WORK.ADLB has 2880 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+      
+
+13         
+14         data work.adsl;
+15             merge work.dm(in=a) work.ex;
+16             by usubjid;
+17             if a;
+18             saffl = ifc(exdose > 0, "Y", "N");
+19             trt01a = armcd_x;
+20         run;
+
+NOTE: Variable armcd_x is uninitialized.
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+NOTE: There were 120 observations read from the data set WORK.DM.
+NOTE: There were 480 observations read from the data set WORK.EX.
+NOTE: The data set WORK.ADSL has 480 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           0.55 seconds
+      cpu time            0.27 seconds
+      

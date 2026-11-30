@@ -1,0 +1,8 @@
+[31mFAIL[0m  crlf.LOG
+[32mPASS[0m  cut.log
+[31mFAIL[0m  odd.log
+[31mFAIL[0m  sub dir/a & b+c.log
+[32mPASS[0m  zero.log
+
+2 of 5 passed. Report written: qc_report.html
+exit 2

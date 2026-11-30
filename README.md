@@ -90,3 +90,18 @@ One Excel file per study, `<study>_master.xlsx`, in the log folder, plus `<study
 - **Add a rule:** edit the `rules` table at the top of `main.go`.
 - **Add an ERROR explanation:** edit `errors.json` (`*` matches any text).
 - Rebuild after any change, then run `go test ./...`.
+
+## Bash version (no compiled program)
+
+`bash/sasqc.sh` does the same checks as the Go program, as one plain-text script
+that IT can read line by line. It needs only `bash`, `awk`, `find`, `sort`, `date`
+(Linux, macOS, or Git Bash on Windows). No network, no `eval`, no temp files.
+
+```
+bash bash/sasqc.sh mylog.log     # summary of one log on screen
+bash bash/sasqc.sh logs/         # -> logs/qc_report.html
+bash bash/test_sasqc.sh          # run the tests
+```
+
+Done so far: one log + folder report. Coming next: `diff`, `master`, `watch`.
+Rules and ERROR explanations are tables at the top of the script.

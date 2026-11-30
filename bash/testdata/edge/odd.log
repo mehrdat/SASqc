@@ -1,0 +1,9 @@
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:02:03.45
+      cpu time            bad seconds
+12 3
+5   x
+ERROR: Variable X has been defined as both character and numeric.
+ERROR: something <unknown> & "quoted"
+NOTE: 0 observations
+NOTE: The data set has 0 observations

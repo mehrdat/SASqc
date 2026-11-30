@@ -1,0 +1,13 @@
+[1msasqc report: odd.log[0m
+
+  [31mHIGH  [0m 2
+  [33mMEDIUM[0m 0
+  [36mLOW   [0m 2
+
+[31m[HIGH  ][0m line 6 (program line 5)  ERROR: Variable X has been defined as both character and numeric.
+         Cause: The same variable is character in one data set and numeric in another, and you are combining them (SET, MERGE) or using it both ways.
+         Fix:   Convert one of them before combining: use PUT() to make character, INPUT() to make numeric, and RENAME the original.
+[31m[HIGH  ][0m line 7 (program line 5)  ERROR: something <unknown> & "quoted"
+[36m[LOW   ][0m line 8 (program line 5)  NOTE: 0 observations
+[36m[LOW   ][0m line 9 (program line 5)  NOTE: The data set has 0 observations
+exit 2

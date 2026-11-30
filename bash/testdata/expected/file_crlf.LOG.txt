@@ -1,0 +1,20 @@
+[1msasqc report: crlf.LOG[0m
+
+  [31mHIGH  [0m 4
+  [33mMEDIUM[0m 1
+  [36mLOW   [0m 0
+
+[31m[HIGH  ][0m line 24 (program line 7) ERROR 22-322: Syntax error, expecting one of the following: a name, a format name, ;.  
+         Cause: SAS expected something else at this point in the code. Most often a semicolon is missing at the end of the previous statement.
+         Fix:   Look at the line marked with the underline (___) and the line before it. Add the missing semicolon or fix the misspelled word.
+[31m[HIGH  ][0m line 38 (program line 11) ERROR: Variable AEDUR not found.
+         Cause: The variable does not exist in the input data set. It may be misspelled, dropped earlier, or created in a step that failed.
+         Fix:   Run PROC CONTENTS on the input data set to see the real variable names. Fix the spelling or create the variable first.
+[31m[HIGH  ][0m line 47 (program line 13) ERROR: File STUDY.AEX.DATA does not exist.
+         Cause: The SAS data set you are reading does not exist. The name is misspelled, the library points to the wrong folder, or an earlier step that should create it failed.
+         Fix:   Check the data set name and the library path. Look earlier in the log for an ERROR in the step that creates this data set.
+[31m[HIGH  ][0m line 56 (program line 14) ERROR: Errors printed on pages 1.
+         Cause: This is a summary line only. It tells you that other ERRORs appeared earlier in the log.
+         Fix:   Fix the earlier ERRORs in this log; this line will then go away.
+[33m[MEDIUM][0m line 27 (program line 7) WARNING: The data set WORK.AE may be incomplete.  When this step was stopped there were 0 observations and 0 variables.
+exit 2

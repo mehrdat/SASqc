@@ -1,0 +1,11 @@
+[1msasqc report: 05_char_to_num.log[0m
+
+  [31mHIGH  [0m 0
+  [33mMEDIUM[0m 2
+  [36mLOW   [0m 2
+
+[33m[MEDIUM][0m line 27 (program line 9) NOTE: Invalid numeric data, lborres='<0.5' , at line 7 column 13.
+[33m[MEDIUM][0m line 29 (program line 9) NOTE: Invalid numeric data, lborres='NEG' , at line 7 column 13.
+[36m[LOW   ][0m line 25 (program line 9) NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+[36m[LOW   ][0m line 31 (program line 9) NOTE: Missing values were generated as a result of performing an operation on missing values.
+exit 2

@@ -1,0 +1,40 @@
+1                                                          The SAS System                          02:00 Monday, November 23, 2026
+
+NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M7) 
+      Licensed to DEMO COMPANY, Site 70000001.
+NOTE: This session is executing on the Linux 4.18.0-372.el8.x86_64 (LIN X64) platform.
+
+NOTE: SAS initialization used:
+      real time           0.44 seconds
+      cpu time            0.20 seconds
+      
+1          libname raw "/projects/demo/raw";
+NOTE: Libref RAW was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /projects/demo/raw
+2          libname study "/projects/demo/data";
+NOTE: Libref STUDY was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /projects/demo/data
+3          
+4          proc import datafile="/projects/demo/raw/claims_2025.csv"
+5               out=work.claims dbms=csv replace;
+6               guessingrows=max;
+7          run;
+
+NOTE: 4812331 records were read from the infile '/projects/demo/raw/claims_2025.csv'.
+      The minimum record length was 88.
+      The maximum record length was 241.
+NOTE: The data set WORK.CLAIMS has 4812331 observations and 22 variables.
+NOTE: WORK.CLAIMS data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           2:14.38
+      cpu time            1:51.02
+      
+
+8          
+9          proc sort data=work.claims;
+10             by member_id claim_dt;
+11         run;
+

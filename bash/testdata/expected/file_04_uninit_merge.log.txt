@@ -1,0 +1,12 @@
+[1msasqc report: 04_uninit_merge.log[0m
+
+  [31mHIGH  [0m 0
+  [33mMEDIUM[0m 4
+  [36mLOW   [0m 1
+
+[33m[MEDIUM][0m line 52 (program line 12) NOTE: Variable basevalue is uninitialized.
+[33m[MEDIUM][0m line 53 (program line 12) NOTE: MERGE statement has more than one data set with repeats of BY values.
+[33m[MEDIUM][0m line 74 (program line 20) NOTE: Variable armcd_x is uninitialized.
+[33m[MEDIUM][0m line 75 (program line 20) NOTE: MERGE statement has more than one data set with repeats of BY values.
+[36m[LOW   ][0m line 54 (program line 12) NOTE: Missing values were generated as a result of performing an operation on missing values.
+exit 2

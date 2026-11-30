@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<title>sasqc report</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+  h1 { margin-bottom: 4px; }
+  .meta { color: #666; margin-bottom: 16px; }
+  .summary { font-size: 20px; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+  .summary.ok { background: #e3f6e5; color: #1b6e2a; }
+  .summary.bad { background: #fde7e7; color: #a61b1b; }
+  .controls { margin-bottom: 12px; }
+  .controls input, .controls select { padding: 6px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: left; }
+  th { background: #f2f2f2; cursor: pointer; user-select: none; }
+  th.num, td.num { text-align: right; }
+  tr.main { cursor: pointer; }
+  tr.main:hover { background: #f7f7f7; }
+  .PASS { color: #1b6e2a; font-weight: bold; }
+  .FAIL { color: #a61b1b; font-weight: bold; }
+  tr.detail td { background: #fafafa; }
+  .issues td { border: none; padding: 3px 8px; font-family: Consolas, monospace; font-size: 13px; }
+  .sev-HIGH { color: #a61b1b; font-weight: bold; }
+  .sev-MEDIUM { color: #9a6700; font-weight: bold; }
+  .sev-LOW { color: #0b6e8a; }
+  .issues td.help { font-family: Arial, sans-serif; background: #fff8e1; border-left: 3px solid #a61b1b; padding: 6px 10px; line-height: 1.4; }
+  .nowrap { white-space: nowrap; }
+  .help pre { background: #f4f4f4; padding: 6px 8px; margin: 6px 0 2px; font-size: 12px; }
+  h3 { font-size: 14px; margin: 8px 0 4px; }
+  svg text { font-size: 12px; font-family: Arial, sans-serif; fill: #333; }
+  rect.real, .key.real { fill: #4a7bd0; background: #4a7bd0; }
+  rect.cpu, .key.cpu { fill: #e39b3b; background: #e39b3b; }
+  .key { display: inline-block; width: 12px; height: 10px; margin: 0 4px 0 12px; }
+  .readerror { color: #a61b1b; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>sasqc report</h1>
+
+<div class="summary bad">
+  2 of 6 logs passed &middot; 4 failed
+</div>
+
+<div class="controls">
+  <input id="search" type="text" placeholder="Filter by file name...">
+  <select id="status">
+    <option value="">All</option>
+    <option value="PASS">PASS only</option>
+    <option value="FAIL">FAIL only</option>
+  </select>
+</div>
+
+<table id="logs">
+  <thead>
+    <tr>
+      <th data-key="name">File</th>
+      <th data-key="errors" class="num">ERROR</th>
+      <th data-key="warnings" class="num">WARNING</th>
+      <th data-key="notes" class="num">Risky NOTE</th>
+      <th data-key="runtime" class="num">Run time</th>
+      <th data-key="status">Status</th>
+    </tr>
+  </thead>
+  
+  <tbody data-name="01_clean.log" data-errors="0" data-warnings="0"
+         data-notes="0" data-runtime="0.98" data-status="PASS">
+    <tr class="main">
+      <td>01_clean.log</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0.98 s</td>
+      <td class="PASS">PASS</td>
+    </tr>
+    <tr class="detail" hidden>
+      <td colspan="6">
+        
+        <h3>Top 3 slowest steps (by real time)
+          <span class="key real"></span>real time <span class="key cpu"></span>cpu time</h3>
+        
+        <svg width="840" height="82">
+          
+          <g>
+            <title>PROC FREQ: real 0.04 s, cpu 0.03 s</title>
+            <text x="0" y="15">PROC FREQ  line 49 (program line 16)</text>
+            <rect class="real" x="290" y="2" width="360" height="10"></rect>
+            <rect class="cpu" x="290" y="13" width="270" height="7"></rect>
+            <text x="656" y="15">0.04 s real / 0.03 s cpu</text>
+          </g>
+          
+          <g>
+            <title>DATA: real 0.02 s, cpu 0.01 s</title>
+            <text x="0" y="41">DATA  line 26 (program line 8)</text>
+            <rect class="real" x="290" y="28" width="180" height="10"></rect>
+            <rect class="cpu" x="290" y="39" width="90" height="7"></rect>
+            <text x="476" y="41">0.02 s real / 0.01 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SORT: real 0.01 s, cpu 0.01 s</title>
+            <text x="0" y="67">PROC SORT  line 38 (program line 12)</text>
+            <rect class="real" x="290" y="54" width="90" height="10"></rect>
+            <rect class="cpu" x="290" y="65" width="90" height="7"></rect>
+            <text x="386" y="67">0.01 s real / 0.01 s cpu</text>
+          </g>
+          
+        </svg>
+        
+        <h3>Issues</h3>
+        
+        No issues found.
+        
+        
+      </td>
+    </tr>
+  </tbody>
+  
+  <tbody data-name="02_error.log" data-errors="4" data-warnings="1"
+         data-notes="0" data-runtime="0.47" data-status="FAIL">
+    <tr class="main">
+      <td>02_error.log</td>
+      <td class="num">4</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num">0.47 s</td>
+      <td class="FAIL">FAIL</td>
+    </tr>
+    <tr class="detail" hidden>
+      <td colspan="6">
+        
+        <h3>Top 3 slowest steps (by real time)
+          <span class="key real"></span>real time <span class="key cpu"></span>cpu time</h3>
+        
+        <svg width="840" height="82">
+          
+          <g>
+            <title>DATA: real 0.01 s, cpu 0.00 s</title>
+            <text x="0" y="15">DATA  line 28 (program line 7)</text>
+            <rect class="real" x="290" y="2" width="360" height="10"></rect>
+            <rect class="cpu" x="290" y="13" width="1" height="7"></rect>
+            <text x="656" y="15">0.01 s real / 0.00 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC MEANS: real 0.00 s, cpu 0.00 s</title>
+            <text x="0" y="41">PROC MEANS  line 40 (program line 11)</text>
+            <rect class="real" x="290" y="28" width="1" height="10"></rect>
+            <rect class="cpu" x="290" y="39" width="1" height="7"></rect>
+            <text x="297" y="41">0.00 s real / 0.00 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC PRINT: real 0.00 s, cpu 0.00 s</title>
+            <text x="0" y="67">PROC PRINT  line 51 (program line 14)</text>
+            <rect class="real" x="290" y="54" width="1" height="10"></rect>
+            <rect class="cpu" x="290" y="65" width="1" height="7"></rect>
+            <text x="297" y="67">0.00 s real / 0.00 s cpu</text>
+          </g>
+          
+        </svg>
+        
+        <h3>Issues</h3>
+        
+        <table class="issues">
+          
+          <tr>
+            <td class="sev-HIGH">HIGH</td>
+            <td class="nowrap">line 24 (program line 7)</td>
+            <td>ERROR 22-322: Syntax error, expecting one of the following: a name, a format name, ;.  </td>
+          </tr>
+          
+          <tr>
+            <td></td>
+            <td colspan="2" class="help">
+              <b>Cause:</b> SAS expected something else at this point in the code. Most often a semicolon is missing at the end of the previous statement.<br>
+              <b>Fix:</b> Look at the line marked with the underline (___) and the line before it. Add the missing semicolon or fix the misspelled word.
+              <pre>Wrong:  format aestdt date9.
+        run;
+Right:  format aestdt date9.;
+        run;</pre>
+            </td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 27 (program line 7)</td>
+            <td>WARNING: The data set WORK.AE may be incomplete.  When this step was stopped there were 0 observations and 0 variables.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-HIGH">HIGH</td>
+            <td class="nowrap">line 38 (program line 11)</td>
+            <td>ERROR: Variable AEDUR not found.</td>
+          </tr>
+          
+          <tr>
+            <td></td>
+            <td colspan="2" class="help">
+              <b>Cause:</b> The variable does not exist in the input data set. It may be misspelled, dropped earlier, or created in a step that failed.<br>
+              <b>Fix:</b> Run PROC CONTENTS on the input data set to see the real variable names. Fix the spelling or create the variable first.
+              <pre>proc contents data=work.ae; run;
+/* then use the real name, e.g. AEDURN instead of AEDUR */</pre>
+            </td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-HIGH">HIGH</td>
+            <td class="nowrap">line 47 (program line 13)</td>
+            <td>ERROR: File STUDY.AEX.DATA does not exist.</td>
+          </tr>
+          
+          <tr>
+            <td></td>
+            <td colspan="2" class="help">
+              <b>Cause:</b> The SAS data set you are reading does not exist. The name is misspelled, the library points to the wrong folder, or an earlier step that should create it failed.<br>
+              <b>Fix:</b> Check the data set name and the library path. Look earlier in the log for an ERROR in the step that creates this data set.
+              <pre>Wrong:  proc print data=study.aex; run;
+Right:  proc print data=study.ae; run;</pre>
+            </td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-HIGH">HIGH</td>
+            <td class="nowrap">line 56 (program line 14)</td>
+            <td>ERROR: Errors printed on pages 1.</td>
+          </tr>
+          
+          <tr>
+            <td></td>
+            <td colspan="2" class="help">
+              <b>Cause:</b> This is a summary line only. It tells you that other ERRORs appeared earlier in the log.<br>
+              <b>Fix:</b> Fix the earlier ERRORs in this log; this line will then go away.
+              <pre>ERROR: Errors printed on pages 1.
+/* look above for the real ERROR lines */</pre>
+            </td>
+          </tr>
+          
+          
+        </table>
+        
+        
+      </td>
+    </tr>
+  </tbody>
+  
+  <tbody data-name="03_warning.log" data-errors="0" data-warnings="3"
+         data-notes="0" data-runtime="0.89" data-status="FAIL">
+    <tr class="main">
+      <td>03_warning.log</td>
+      <td class="num">0</td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num">0.89 s</td>
+      <td class="FAIL">FAIL</td>
+    </tr>
+    <tr class="detail" hidden>
+      <td colspan="6">
+        
+        <h3>Top 3 slowest steps (by real time)
+          <span class="key real"></span>real time <span class="key cpu"></span>cpu time</h3>
+        
+        <svg width="840" height="82">
+          
+          <g>
+            <title>PROC REPORT: real 0.05 s, cpu 0.04 s</title>
+            <text x="0" y="15">PROC REPORT  line 57 (program line 18)</text>
+            <rect class="real" x="290" y="2" width="360" height="10"></rect>
+            <rect class="cpu" x="290" y="13" width="288" height="7"></rect>
+            <text x="656" y="15">0.05 s real / 0.04 s cpu</text>
+          </g>
+          
+          <g>
+            <title>DATA: real 0.03 s, cpu 0.03 s</title>
+            <text x="0" y="41">DATA  line 25 (program line 6)</text>
+            <rect class="real" x="290" y="28" width="216" height="10"></rect>
+            <rect class="cpu" x="290" y="39" width="216" height="7"></rect>
+            <text x="512" y="41">0.03 s real / 0.03 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SORT: real 0.02 s, cpu 0.02 s</title>
+            <text x="0" y="67">PROC SORT  line 43 (program line 13)</text>
+            <rect class="real" x="290" y="54" width="144" height="10"></rect>
+            <rect class="cpu" x="290" y="65" width="144" height="7"></rect>
+            <text x="440" y="67">0.02 s real / 0.02 s cpu</text>
+          </g>
+          
+        </svg>
+        
+        <h3>Issues</h3>
+        
+        <table class="issues">
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 22 (program line 6)</td>
+            <td>WARNING: Multiple lengths were specified for the variable VSTESTCD by input data set(s). This can cause truncation of data.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 33 (program line 9)</td>
+            <td>WARNING: Apparent symbolic reference CUTOF not resolved.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 54 (program line 18)</td>
+            <td>WARNING: A GROUP, ORDER, or ACROSS variable is missing on every observation.</td>
+          </tr>
+          
+          
+        </table>
+        
+        
+      </td>
+    </tr>
+  </tbody>
+  
+  <tbody data-name="04_uninit_merge.log" data-errors="0" data-warnings="0"
+         data-notes="5" data-runtime="0.55" data-status="FAIL">
+    <tr class="main">
+      <td>04_uninit_merge.log</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">5</td>
+      <td class="num">0.55 s</td>
+      <td class="FAIL">FAIL</td>
+    </tr>
+    <tr class="detail" hidden>
+      <td colspan="6">
+        
+        <h3>Top 5 slowest steps (by real time)
+          <span class="key real"></span>real time <span class="key cpu"></span>cpu time</h3>
+        
+        <svg width="840" height="134">
+          
+          <g>
+            <title>DATA: real 0.04 s, cpu 0.03 s</title>
+            <text x="0" y="15">DATA  line 60 (program line 12)</text>
+            <rect class="real" x="290" y="2" width="360" height="10"></rect>
+            <rect class="cpu" x="290" y="13" width="270" height="7"></rect>
+            <text x="656" y="15">0.04 s real / 0.03 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SORT: real 0.03 s, cpu 0.02 s</title>
+            <text x="0" y="41">PROC SORT  line 39 (program line 5)</text>
+            <rect class="real" x="290" y="28" width="270" height="10"></rect>
+            <rect class="cpu" x="290" y="39" width="180" height="7"></rect>
+            <text x="566" y="41">0.03 s real / 0.02 s cpu</text>
+          </g>
+          
+          <g>
+            <title>DATA: real 0.02 s, cpu 0.01 s</title>
+            <text x="0" y="67">DATA  line 79 (program line 20)</text>
+            <rect class="real" x="290" y="54" width="180" height="10"></rect>
+            <rect class="cpu" x="290" y="65" width="90" height="7"></rect>
+            <text x="476" y="67">0.02 s real / 0.01 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SORT: real 0.01 s, cpu 0.01 s</title>
+            <text x="0" y="93">PROC SORT  line 21 (program line 3)</text>
+            <rect class="real" x="290" y="80" width="90" height="10"></rect>
+            <rect class="cpu" x="290" y="91" width="90" height="7"></rect>
+            <text x="386" y="93">0.01 s real / 0.01 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SORT: real 0.01 s, cpu 0.01 s</title>
+            <text x="0" y="119">PROC SORT  line 30 (program line 4)</text>
+            <rect class="real" x="290" y="106" width="90" height="10"></rect>
+            <rect class="cpu" x="290" y="117" width="90" height="7"></rect>
+            <text x="386" y="119">0.01 s real / 0.01 s cpu</text>
+          </g>
+          
+        </svg>
+        
+        <h3>Issues</h3>
+        
+        <table class="issues">
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 52 (program line 12)</td>
+            <td>NOTE: Variable basevalue is uninitialized.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 53 (program line 12)</td>
+            <td>NOTE: MERGE statement has more than one data set with repeats of BY values.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-LOW">LOW</td>
+            <td class="nowrap">line 54 (program line 12)</td>
+            <td>NOTE: Missing values were generated as a result of performing an operation on missing values.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 74 (program line 20)</td>
+            <td>NOTE: Variable armcd_x is uninitialized.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 75 (program line 20)</td>
+            <td>NOTE: MERGE statement has more than one data set with repeats of BY values.</td>
+          </tr>
+          
+          
+        </table>
+        
+        
+      </td>
+    </tr>
+  </tbody>
+  
+  <tbody data-name="05_char_to_num.log" data-errors="0" data-warnings="0"
+         data-notes="4" data-runtime="0.92" data-status="FAIL">
+    <tr class="main">
+      <td>05_char_to_num.log</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">4</td>
+      <td class="num">0.92 s</td>
+      <td class="FAIL">FAIL</td>
+    </tr>
+    <tr class="detail" hidden>
+      <td colspan="6">
+        
+        <h3>Top 2 slowest steps (by real time)
+          <span class="key real"></span>real time <span class="key cpu"></span>cpu time</h3>
+        
+        <svg width="840" height="56">
+          
+          <g>
+            <title>PROC MEANS: real 0.06 s, cpu 0.05 s</title>
+            <text x="0" y="15">PROC MEANS  line 48 (program line 14)</text>
+            <rect class="real" x="290" y="2" width="360" height="10"></rect>
+            <rect class="cpu" x="290" y="13" width="300" height="7"></rect>
+            <text x="656" y="15">0.06 s real / 0.05 s cpu</text>
+          </g>
+          
+          <g>
+            <title>DATA: real 0.03 s, cpu 0.03 s</title>
+            <text x="0" y="41">DATA  line 36 (program line 9)</text>
+            <rect class="real" x="290" y="28" width="180" height="10"></rect>
+            <rect class="cpu" x="290" y="39" width="180" height="7"></rect>
+            <text x="476" y="41">0.03 s real / 0.03 s cpu</text>
+          </g>
+          
+        </svg>
+        
+        <h3>Issues</h3>
+        
+        <table class="issues">
+          
+          <tr>
+            <td class="sev-LOW">LOW</td>
+            <td class="nowrap">line 25 (program line 9)</td>
+            <td>NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 27 (program line 9)</td>
+            <td>NOTE: Invalid numeric data, lborres=&#39;&lt;0.5&#39; , at line 7 column 13.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-MEDIUM">MEDIUM</td>
+            <td class="nowrap">line 29 (program line 9)</td>
+            <td>NOTE: Invalid numeric data, lborres=&#39;NEG&#39; , at line 7 column 13.</td>
+          </tr>
+          
+          
+          <tr>
+            <td class="sev-LOW">LOW</td>
+            <td class="nowrap">line 31 (program line 9)</td>
+            <td>NOTE: Missing values were generated as a result of performing an operation on missing values.</td>
+          </tr>
+          
+          
+        </table>
+        
+        
+      </td>
+    </tr>
+  </tbody>
+  
+  <tbody data-name="06_long_run.log" data-errors="0" data-warnings="0"
+         data-notes="0" data-runtime="375.04" data-status="PASS">
+    <tr class="main">
+      <td>06_long_run.log</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">6:15.04</td>
+      <td class="PASS">PASS</td>
+    </tr>
+    <tr class="detail" hidden>
+      <td colspan="6">
+        
+        <h3>Top 10 slowest steps (by real time)
+          <span class="key real"></span>real time <span class="key cpu"></span>cpu time</h3>
+        
+        <svg width="840" height="264">
+          
+          <g>
+            <title>PROC IMPORT: real 2:14.38, cpu 1:51.02</title>
+            <text x="0" y="15">PROC IMPORT  line 31 (program line 7)</text>
+            <rect class="real" x="290" y="2" width="360" height="10"></rect>
+            <rect class="cpu" x="290" y="13" width="297" height="7"></rect>
+            <text x="656" y="15">2:14.38 real / 1:51.02 cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC LOGISTIC: real 1:03.52, cpu 58.77 s</title>
+            <text x="0" y="41">PROC LOGISTIC  line 148 (program line 62)</text>
+            <rect class="real" x="290" y="28" width="170" height="10"></rect>
+            <rect class="cpu" x="290" y="39" width="157" height="7"></rect>
+            <text x="466" y="41">1:03.52 real / 58.77 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SORT: real 48.61 s, cpu 1:12.90</title>
+            <text x="0" y="67">PROC SORT  line 43 (program line 11)</text>
+            <rect class="real" x="290" y="54" width="130" height="10"></rect>
+            <rect class="cpu" x="290" y="65" width="195" height="7"></rect>
+            <text x="491" y="67">48.61 s real / 1:12.90 cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SQL: real 31.05 s, cpu 27.73 s</title>
+            <text x="0" y="93">PROC SQL  line 77 (program line 30)</text>
+            <rect class="real" x="290" y="80" width="83" height="10"></rect>
+            <rect class="cpu" x="290" y="91" width="74" height="7"></rect>
+            <text x="379" y="93">31.05 s real / 27.73 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SQL: real 22.16 s, cpu 19.80 s</title>
+            <text x="0" y="119">PROC SQL  line 93 (program line 39)</text>
+            <rect class="real" x="290" y="106" width="59" height="10"></rect>
+            <rect class="cpu" x="290" y="117" width="53" height="7"></rect>
+            <text x="355" y="119">22.16 s real / 19.80 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC MEANS: real 17.34 s, cpu 41.26 s</title>
+            <text x="0" y="145">PROC MEANS  line 134 (program line 57)</text>
+            <rect class="real" x="290" y="132" width="46" height="10"></rect>
+            <rect class="cpu" x="290" y="143" width="110" height="7"></rect>
+            <text x="406" y="145">17.34 s real / 41.26 s cpu</text>
+          </g>
+          
+          <g>
+            <title>DATA: real 9.87 s, cpu 6.42 s</title>
+            <text x="0" y="171">DATA  line 60 (program line 20)</text>
+            <rect class="real" x="290" y="158" width="26" height="10"></rect>
+            <rect class="cpu" x="290" y="169" width="17" height="7"></rect>
+            <text x="322" y="171">9.87 s real / 6.42 s cpu</text>
+          </g>
+          
+          <g>
+            <title>DATA: real 3.12 s, cpu 0.66 s</title>
+            <text x="0" y="197">DATA  line 171 (program line 70)</text>
+            <rect class="real" x="290" y="184" width="8" height="10"></rect>
+            <rect class="cpu" x="290" y="195" width="1" height="7"></rect>
+            <text x="304" y="197">3.12 s real / 0.66 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC SGPLOT: real 1.48 s, cpu 0.31 s</title>
+            <text x="0" y="223">PROC SGPLOT  line 158 (program line 66)</text>
+            <rect class="real" x="290" y="210" width="3" height="10"></rect>
+            <rect class="cpu" x="290" y="221" width="1" height="7"></rect>
+            <text x="299" y="223">1.48 s real / 0.31 s cpu</text>
+          </g>
+          
+          <g>
+            <title>PROC FREQ: real 0.95 s, cpu 0.88 s</title>
+            <text x="0" y="249">PROC FREQ  line 120 (program line 51)</text>
+            <rect class="real" x="290" y="236" width="2" height="10"></rect>
+            <rect class="cpu" x="290" y="247" width="2" height="7"></rect>
+            <text x="298" y="249">0.95 s real / 0.88 s cpu</text>
+          </g>
+          
+        </svg>
+        
+        <h3>Issues</h3>
+        
+        No issues found.
+        
+        
+      </td>
+    </tr>
+  </tbody>
+  
+</table>
+
+<script>
+  // All log blocks (one <tbody> per log file).
+  var table = document.getElementById("logs");
+  var blocks = Array.prototype.slice.call(table.tBodies);
+
+  // Click a summary row to show or hide its issues.
+  blocks.forEach(function (block) {
+    block.rows[0].addEventListener("click", function () {
+      block.rows[1].hidden = !block.rows[1].hidden;
+    });
+  });
+
+  // Click a column header to sort; click again to reverse the order.
+  var sortKey = "", sortUp = true;
+  table.tHead.addEventListener("click", function (event) {
+    var key = event.target.getAttribute("data-key");
+    if (!key) return;
+    sortUp = (key === sortKey) ? !sortUp : true;
+    sortKey = key;
+    blocks.sort(function (a, b) {
+      var x = a.dataset[key], y = b.dataset[key];
+      // Number columns compare as numbers, text columns as text.
+      var result = isNaN(x) ? x.localeCompare(y) : Number(x) - Number(y);
+      return sortUp ? result : -result;
+    });
+    blocks.forEach(function (block) { table.appendChild(block); });
+  });
+
+  // Hide log blocks that do not match the filter box or status choice.
+  function applyFilter() {
+    var text = document.getElementById("search").value.toLowerCase();
+    var status = document.getElementById("status").value;
+    blocks.forEach(function (block) {
+      var nameOk = block.dataset.name.toLowerCase().indexOf(text) !== -1;
+      var statusOk = status === "" || block.dataset.status === status;
+      block.hidden = !(nameOk && statusOk);
+    });
+  }
+  document.getElementById("search").addEventListener("input", applyFilter);
+  document.getElementById("status").addEventListener("change", applyFilter);
+</script>
+
+</body>
+</html>
